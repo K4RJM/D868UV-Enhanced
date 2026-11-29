@@ -9,9 +9,21 @@ Unofficial K4RJM firmware and Windows CPS for the AnyTone AT-D868UV.
 
 The hardware version shown on the screen alone cannot identify those chips. If either prerequisite is unmet or either chip marking cannot be matched, **do not flash this firmware**. An incompatible image can leave the radio unable to boot.
 
-**[Download the 2.43 firmware, AnyTone firmware flasher and Windows CPS installer (ZIP)](https://github.com/K4RJM/D868UV-Enhanced/releases/download/v2.43/D868UV-Enhanced-2.43.zip)**
+**[Download D868UV Enhanced 2.44 for Windows](https://github.com/K4RJM/D868UV-Enhanced/releases/tag/v2.44)**
 
-The firmware, factory flasher and Windows CPS are available for no charge.
+2.44 is the sole supported release. The free ZIP includes the Windows CPS installer, the three matching firmware files, AnyTone’s QXCodePro 1.02 writer, checksums and step-by-step instructions.
+
+## Upgrading from stock or 2.43
+
+Save your codeplug and any recordings you want to keep. Version 2.44 uses the former voice-recorder storage for its expanded digital callsign index. Recording and playback end with this upgrade. After flashing 2.44, import your CSV with the matching CPS and write the complete Digital Contact List. You can write it independently of channels and other codeplug settings.
+
+## New in 2.44
+
+- Import the original RadioID CSV with names, callsigns, cities, regions and countries. The radio accepts up to 350,000 DMR IDs within a 20,000,000-byte encoded database limit. It checks the completed upload before enabling the list.
+- Upload and read back two independent 160 × 128 standby photos from **Tool > Standby BK Picture1** or **Standby BK Picture2**. Select **Default**, **Custom 1** or **Custom 2** under **Wallpaper** on the radio or in the CPS. **Tool > Boot Image** handles the separate startup picture.
+- Change ten settings under **Menu > Settings > Radio Set**. Date & Clock, Date Format, Time Format, Channel Type, Time Slot, Color Code, Color Pair, A/B Layout, Wallpaper and Talker Alias RX are available from the keypad. Ten preset color pairs work with A/B Match or A/B Contrast.
+- The six-row caller screen shows the amber name and callsign on the left and the DMR ID and GRP/PVT on the right. The last row uses the codeplug talkgroup name and adds color code and time slot when both fit. Talker Alias supplies details for ID-only callers.
+- Last Caller cycles redraw their own fields. Zone/talkgroup rotation skips identical text. The clock aligns with the battery edge for both one- and two-digit hours. Returning from a submenu restores the correct main-menu selection.
 
 ## Programmable keys carried forward from 2.41
 
@@ -57,15 +69,14 @@ Under **Optional Setting > Display**, you can change these settings in the codep
 - **D890UV-style status icons.** The power indicator moved from the top bar to the channel rows, and the remaining status icons use fixed positions.
 - **Battery gauge.** The outline stays white as the battery discharges. The bars are green at full charge.
 - **Divider lines.** Removed the line below the status bar and the line above the bottom menu.
-- **Bottom menu.** Menu, Zone and List use a 12-pixel font, with the up/down arrows aligned beside Zone.
+- **Bottom menu.** The green MENU and red LIST labels match their buttons. The centered ZONE label includes a compact pair of up/down arrows.
 
 ## Installing the firmware and CPS
 
-1. In Windows, right-click `D868UV-Enhanced-2.43.zip` and choose **Extract All**.
-2. Run `Setup-2.43.exe` and open **D868UV Enhanced CPS 2.43** from the Start menu. The CPS uses the stock D868UVE Windows runtime. On a new PC, install the manufacturer's D868UVE CPS 1.40 first.
-3. Back up your codeplug and keep your recovery firmware. To install the stock AnyTone firmware flasher, run `Firmware Updater/QXCodePro_Update_dpinst_Setup_1.02.exe` from the extracted ZIP. Open QXCodePro and select `Firmware/D868UV_2.43.SPI`. Keep the CDI and CDD beside it.
-4. Use **Optional Setting > Display** in the CPS to adjust colors, indicators and date/time formats. Save and write the codeplug to apply those settings.
+1. Verify both chip markings above. With your current working CPS, read the radio in normal mode and save a backup of the codeplug. Keep a copy of your digital callsign CSV and stock recovery firmware.
+2. Extract **D868UV-Enhanced-2.44.zip** and read **Read Me.txt**. Install **Setup-2.44.exe**. On a new PC, install the manufacturer's D868UVE CPS 1.40 first for its Windows runtime.
+3. Install the included **Firmware Updater/QXCodePro_Update_dpinst_Setup_1.02.exe** if needed. Close the CPS before starting the writer. In QXCodePro, open **Firmware/D868UV_2.44.SPI** with its CDI and CDD beside it.
+4. Connect the powered-off radio with a charged battery. Hold **PTT + the top orange button** while switching it on. When the red LED blinks, select the radio's COM port and click **Write**. Keep power and cable connected until the writer finishes.
+5. Once the radio restarts, close the writer and open **D868UV Enhanced CPS 2.44**. Use a copy of your saved codeplug. When upgrading from stock or 2.43, write a fresh Digital Contact List. An already working 2.44 contact list is preserved.
 
-The 2.43 standby display was tested on an AT-D868UV with hardware 1.10 and a GD32F303VGT6. If you already run 2.43 Test 2, the release has the same radio firmware and you can install the matching CPS directly.
-
-[2.43 release notes](https://github.com/K4RJM/D868UV-Enhanced/releases/tag/v2.43) · [Previous release (2.41)](https://github.com/K4RJM/D868UV-Enhanced/releases/tag/v2.41)
+The release notes describe the hardware and emulation checks and the remaining handset observations. [2.44 release notes](https://github.com/K4RJM/D868UV-Enhanced/releases/tag/v2.44)
