@@ -9,11 +9,31 @@ Unofficial K4RJM firmware and Windows CPS for the AnyTone AT-D868UV.
 
 The hardware version shown on the screen alone cannot identify those chips. If either prerequisite is unmet or either chip marking cannot be matched, **do not flash this firmware**. An incompatible image can leave the radio unable to boot.
 
+## V2.45 K4RJM prerelease for the D868UV
+
+**[Download the V2.45 K4RJM RX time-slot update](downloads/D868UV-Enhanced-2.45-K4RJM-Factory-Menus-RX-Clock-Menu-Labels-RX-Slot.zip?raw=true)** · [Verify the ZIP checksum](downloads/SHA256SUMS.txt)
+
+The D868 could receive a call on time slot 2 and display `TS1` from an earlier call. This update carries the time slot with each accepted call as it waits for the caller screen. In firmware emulation, the same TG91 call displayed `CC1 TS2` when received on slot 2 and `CC1 TS1` when received on slot 1. Tests also covered private calls, Digital Monitor, queued calls and the screen held after a call ends. Handset confirmation of this RX slot correction is pending.
+
+The update also includes the RX clock change that keeps the timestamp steady during caller refreshes. Custom settings and programmable-key choices have a trailing period. The factory menu artwork, numbered submenu entries and factory volume response carry forward from the [earlier V2.45 Factory Menus prerelease](https://github.com/K4RJM/D868UV-Enhanced/releases/tag/v2.45-factory-menus).
+
+### Installing V2.45
+
+1. Check the hardware requirements above and back up your codeplug. Extract the complete V2.45 ZIP. Read `Firmware/READ FIRST - Hardware compatibility.txt`.
+2. Close CPS. In the installed QXCodePro writer, select **`Firmware/D868UV_2.45_K4RJM.SPI`** from the newly extracted folder. Keep the matching `.CDD` and `.CDI` beside it. The firmware filenames are shared across V2.45 revisions, so use all three files from this download. If you need the writer, the [V2.44 package](https://github.com/K4RJM/D868UV-Enhanced/releases/tag/v2.44) includes QXCodePro 1.02.
+3. With a charged battery, connect the powered-off radio. Hold **PTT + the top orange button** while powering on. When the red LED blinks, select the radio’s COM port and click **Write**. Keep power and cable connected until the writer finishes.
+4. **Already on Enhanced 2.44 or 2.45 with a working contact list?** The firmware update completes the installation. Your existing codeplug and digital contacts can stay in place. For CPS access, keep the entire extracted `CPS` folder together and launch `CPS/D868UVE.exe`.
+5. **Coming from eligible stock 2.40 or Enhanced 2.43?** Back up any recordings you want to keep before flashing. The 2.44/2.45 layout repurposes recorder storage. After flashing, use the included CPS to import your callsign CSV and write the complete Digital Contact List. On a new Windows PC, install the manufacturer’s D868UVE CPS 1.40 first for its runtime.
+
+After restarting, compare the RX caller screen against your hotspot dashboard during the same call. For a TG91 call transmitted by your hotspot on CC1, TS2, the footer should show `CC1 TS2`.
+
+## Stable V2.44 release
+
 **[Download D868UV Enhanced 2.44 for Windows](https://github.com/K4RJM/D868UV-Enhanced/releases/tag/v2.44)**
 
-2.44 is the sole supported release. The free ZIP includes the Windows CPS installer, the three matching firmware files, AnyTone’s QXCodePro 1.02 writer, checksums and step-by-step instructions.
+2.44 remains the supported stable release. The free ZIP includes the Windows CPS installer, the three matching firmware files, AnyTone’s QXCodePro 1.02 writer, checksums and step-by-step instructions.
 
-## Upgrading from stock or 2.43
+### Upgrading to V2.44 from stock or 2.43
 
 Save your codeplug and any recordings you want to keep. Version 2.44 uses the former voice-recorder storage for its expanded digital callsign index. Recording and playback end with this upgrade. After flashing 2.44, import your CSV with the matching CPS and write the complete Digital Contact List. You can write it independently of channels and other codeplug settings.
 
@@ -71,7 +91,7 @@ Under **Optional Setting > Display**, you can change these settings in the codep
 - **Divider lines.** Removed the line below the status bar and the line above the bottom menu.
 - **Bottom menu.** The green MENU and red LIST labels match their buttons. The centered ZONE label includes a compact pair of up/down arrows.
 
-## Installing the firmware and CPS
+## Installing the V2.44 firmware and CPS
 
 1. Verify both chip markings above. With your current working CPS, read the radio in normal mode and save a backup of the codeplug. Keep a copy of your digital callsign CSV and stock recovery firmware.
 2. Extract **D868UV-Enhanced-2.44.zip** and read **Read Me.txt**. Install **Setup-2.44.exe**. On a new PC, install the manufacturer's D868UVE CPS 1.40 first for its Windows runtime.
